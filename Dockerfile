@@ -1,4 +1,4 @@
-FROM public.ecr.aws/docker/library/node:22-alpine AS build
+FROM public.ecr.aws/docker/library/node:26-alpine AS build
 
 # Rust, for adblock-rs (app/src/filters.js), which compiles at install. rustup
 # fetches the toolchain the package's rust-toolchain.toml pins. musl links
@@ -18,7 +18,7 @@ RUN cd app && pnpm install --prod --frozen-lockfile \
 	&& rm -rf node_modules/.pnpm/adblock-rs@*/node_modules/adblock-rs/target
 
 # Runtime image: the app and its production dependencies, without pnpm or Rust.
-FROM public.ecr.aws/docker/library/node:22-alpine
+FROM public.ecr.aws/docker/library/node:26-alpine
 
 # Tor, for Tor tabs (app/src/tor.js; TOR=off switches them off)
 RUN apk add --no-cache tor
